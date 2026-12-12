@@ -1,11 +1,10 @@
+
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:german_app/Widget/app_theme.dart';
 import 'package:german_app/Widget/favorite_button.dart';
 import 'package:german_app/models/favorite_item.dart';
 
-/// Displays detailed information, audio pronunciation, and favorite toggle
-/// for any selected German word or phrase, with a [Hero] transition.
 class ItemDetailsPage extends StatefulWidget {
   final FavoriteItem item;
   final String heroTag;
@@ -21,22 +20,17 @@ class ItemDetailsPage extends StatefulWidget {
 }
 
 class _ItemDetailsPageState extends State<ItemDetailsPage> {
-  late final AudioPlayer _audioPlayer;
+  final AudioPlayer audioPlayer = AudioPlayer();
 
-  @override
-  void initState() {
-    super.initState();
-    _audioPlayer = AudioPlayer();
+  // Play word pronunciation
+  void playAudio() {
+    audioPlayer.play(AssetSource(widget.item.sound));
   }
 
   @override
   void dispose() {
-    _audioPlayer.dispose();
+    audioPlayer.dispose();
     super.dispose();
-  }
-
-  Future<void> _playAudio() async {
-    await _audioPlayer.play(AssetSource(widget.item.sound));
   }
 
   @override
@@ -46,47 +40,56 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
+
+      // App Bar
       appBar: AppBar(
-        toolbarHeight: 70,
-        backgroundColor: AppColors.appBar,
-        iconTheme: const IconThemeData(color: Colors.white),
+        title: Text(item.type.label),
         centerTitle: true,
-        title: Text(
-          item.type.label,
-          style: AppTextStyles.appBarTitle,
-        ),
+        backgroundColor: AppColors.appBar,
+        toolbarHeight: 70,
       ),
+
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const SizedBox(height: 16),
-              if (hasImage) ...[
-                Hero(
-                  tag: widget.heroTag,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(999),
-                    child: Container(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              children: [
+                const SizedBox(height: 20),
+
+                // Image or German word
+                if (hasImage)
+                  Hero(
+                    tag: widget.heroTag,
+                    child: Image.asset(
+                      item.image!,
                       width: 180,
                       height: 180,
-                      color: AppColors.imageBackground,
-                      padding: const EdgeInsets.all(16),
-                      child: Image.asset(
-                        item.image!,
-                        fit: BoxFit.contain,
+                      fit: BoxFit.contain,
+                    ),
+                  )
+                else
+                  Hero(
+                    tag: widget.heroTag,
+                    child: Material(
+                      color: Colors.transparent,
+                      child: Text(
+                        item.germanName,
+                        style: const TextStyle(
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),
-                ),
+
                 const SizedBox(height: 28),
+
+                // German and English names
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 22,
-                  ),
+                  padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
                     color: AppColors.card,
                     borderRadius: BorderRadius.circular(20),
@@ -95,105 +98,53 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                     children: [
                       Text(
                         item.germanName,
-                        textAlign: TextAlign.center,
                         style: const TextStyle(
-                          fontSize: 32,
+                          fontSize: 30,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
                         ),
+                        textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 10),
                       Text(
                         item.englishName,
-                        textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontSize: 24,
                           color: Colors.white,
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-              ] else
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 28,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.blueGrey[50],
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: Colors.blueGrey, width: 2),
-                  ),
-                  child: Column(
-                    children: [
-                      Hero(
-                        tag: widget.heroTag,
-                        child: Material(
-                          type: MaterialType.transparency,
-                          child: Text(
-                            item.germanName,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black87,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        item.englishName,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontSize: 22,
-                          color: Colors.grey,
-                        ),
                       ),
                     ],
                   ),
                 ),
-              const SizedBox(height: 28),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  ElevatedButton.icon(
-                    onPressed: _playAudio,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.appBar,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 24,
-                        vertical: 14,
+
+                const SizedBox(height: 28),
+
+                // Audio and Favorite buttons
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    ElevatedButton.icon(
+                      onPressed: playAudio,
+                      icon: const Icon(Icons.volume_up),
+                      label: const Text('Pronounce'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.appBar,
+                        foregroundColor: Colors.white,
                       ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(999),
-                      ),
                     ),
-                    icon: const Icon(Icons.volume_up, size: 26),
-                    label: const Text(
-                      'Pronounce',
-                      style: TextStyle(fontSize: 18),
-                    ),
-                  ),
-                  const SizedBox(width: 16),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: AppColors.imageBackground,
-                      shape: BoxShape.circle,
-                      border: Border.all(color: AppColors.card, width: 1.5),
-                    ),
-                    child: FavoriteButton(
+
+                    const SizedBox(width: 16),
+
+                    FavoriteButton(
                       item: item,
                       inactiveColor: AppColors.appBar,
                       iconSize: 30,
                     ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
