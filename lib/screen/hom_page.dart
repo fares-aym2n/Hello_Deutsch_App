@@ -4,8 +4,8 @@ import 'package:german_app/Widget/quote_card.dart';
 import 'package:german_app/routes/app_routes.dart';
 import 'package:german_app/state/app_scope.dart';
 
-class Home_pages extends StatelessWidget {
-  const Home_pages({super.key});
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
 
   Future<void> _signOut(BuildContext context) async {
     final authController = AppScope.maybeOf(context)?.authController;
@@ -48,7 +48,7 @@ class Home_pages extends StatelessWidget {
             ),
             ClipRRect(
               child: Category(
-                OnTap: () {
+                onTap: () {
                   Navigator.pushNamed(context, AppRoutes.numbers);
                 },
                 text: 'Numbers',
@@ -59,7 +59,7 @@ class Home_pages extends StatelessWidget {
               height: 14,
             ),
             Category(
-              OnTap: () {
+              onTap: () {
                 Navigator.pushNamed(context, AppRoutes.familyMembers);
               },
               text: 'Family Members',
@@ -69,7 +69,7 @@ class Home_pages extends StatelessWidget {
               height: 14,
             ),
             Category(
-              OnTap: () {
+              onTap: () {
                 Navigator.pushNamed(context, AppRoutes.colors);
               },
               text: 'Colors',
@@ -79,7 +79,7 @@ class Home_pages extends StatelessWidget {
               height: 14,
             ),
             Category(
-              OnTap: () {
+              onTap: () {
                 Navigator.pushNamed(context, AppRoutes.phrases);
               },
               text: 'Phrases',

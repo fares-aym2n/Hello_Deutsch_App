@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:german_app/Widget/List_Item.dart';
+import 'package:german_app/Widget/list_Item.dart';
 import 'package:german_app/Widget/animated_category_list.dart';
 import 'package:german_app/models/favorite_item.dart';
 import 'package:german_app/models/number.dart';
 
 class FamilyMembersPage extends StatelessWidget {
   FamilyMembersPage({super.key});
-  List<Number> numbers = [
+  final List<Number> numbers = [
     Number(
         Image: 'assets/images/family_members/family_father.png',
         Gm_name: 'Vater',
@@ -80,7 +80,7 @@ List<Widget> getList(List<Number> numbers) {
     ),
   );
   for (int i = 0; i < numbers.length; i++) {
-    itemList.add(List_Item(
+    itemList.add(ListItem(
       number: numbers[i],
       itemType: FavoriteItemType.familyMember,
     ));

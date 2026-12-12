@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:german_app/Widget/List_Item.dart';
+import 'package:german_app/Widget/list_Item.dart';
 import 'package:german_app/Widget/animated_category_list.dart';
 import 'package:german_app/models/number.dart';
 
 class NumbersPage extends StatelessWidget {
   NumbersPage({super.key});
-  List<Number> numbers = [
+  final List<Number> numbers = [
     Number(
         Image: 'assets/images/numbers/number_one.png',
         Gm_name: 'Eins',
@@ -78,7 +78,7 @@ class NumbersPage extends StatelessWidget {
             itemBuilder: (context, index) {
               return Padding(
                 padding: const EdgeInsets.only(top: 20),
-                child: List_Item(number: numbers[index]),
+                child: ListItem(number: numbers[index]),
               );
             }),
       ),

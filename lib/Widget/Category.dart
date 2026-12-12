@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:german_app/Widget/app_theme.dart';
 
 class Category extends StatefulWidget {
-  Category({super.key, this.text, this.color, this.OnTap});
-  String? text;
-  Color? color;
-  Function()? OnTap;
+  const Category({super.key, this.text, this.color, this.onTap});
+
+  final String? text;
+  final Color? color;
+  final Function()? onTap;
 
   @override
   State<Category> createState() => _CategoryState();
@@ -31,7 +32,7 @@ class _CategoryState extends State<Category> {
       _isPressed = false;
     });
     _isNavigating = false;
-    widget.OnTap?.call();
+    widget.onTap?.call();
   }
 
   @override

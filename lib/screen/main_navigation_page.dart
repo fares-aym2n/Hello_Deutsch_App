@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:german_app/Widget/app_theme.dart';
-import 'package:german_app/screen/Hom_page.dart';
+import 'package:german_app/screen/hom_page.dart';
 import 'package:german_app/screen/favorites_page.dart';
 import 'package:german_app/state/app_scope.dart';
 
@@ -36,7 +36,7 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
       body: IndexedStack(
         index: _currentIndex,
         children: const [
-          Home_pages(),
+          HomePage(),
           FavoritesPage(),
         ],
       ),

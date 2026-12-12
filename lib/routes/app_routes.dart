@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:german_app/models/favorite_item.dart';
-import 'package:german_app/screen/Colors.dart';
-import 'package:german_app/screen/Family_members.dart';
-import 'package:german_app/screen/Hom_page.dart';
-import 'package:german_app/screen/Numbers.dart';
-import 'package:german_app/screen/Phrases.dart';
+import 'package:german_app/screen/colors.dart';
+import 'package:german_app/screen/family_members.dart';
+import 'package:german_app/screen/hom_page.dart';
+import 'package:german_app/screen/numbers.dart';
+import 'package:german_app/screen/phrases.dart';
 import 'package:german_app/screen/favorites_page.dart';
 import 'package:german_app/screen/item_details_page.dart';
 import 'package:german_app/screen/main_navigation_page.dart';
@@ -45,7 +45,7 @@ abstract class AppRouter {
         AppRoutes.signIn: (_) => const SignInPage(),
         AppRoutes.signUp: (_) => const SignUpPage(),
         AppRoutes.main: (_) => const MainNavigationPage(),
-        AppRoutes.home: (_) => const Home_pages(),
+        AppRoutes.home: (_) => const HomePage(),
         AppRoutes.favorites: (_) => const FavoritesPage(),
         AppRoutes.numbers: (_) => NumbersPage(),
         AppRoutes.familyMembers: (_) => FamilyMembersPage(),

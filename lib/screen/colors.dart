@@ -6,7 +6,7 @@ import 'package:german_app/models/number.dart';
 
 class ColorPage extends StatelessWidget {
   ColorPage({super.key});
-  List<Number> numbers = [
+  final List<Number> numbers = [
     Number(
         Image: 'assets/images/colors/color_white.png',
         Gm_name: 'Weiß',
@@ -80,7 +80,7 @@ List<Widget> getList(List<Number> numbers) {
     ),
   );
   for (int i = 0; i < numbers.length; i++) {
-    itemList.add(List_Item(
+    itemList.add(ListItem(
       number: numbers[i],
       itemType: FavoriteItemType.color,
     ));

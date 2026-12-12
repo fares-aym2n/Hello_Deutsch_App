@@ -6,23 +6,23 @@ import 'package:german_app/models/favorite_item.dart';
 import 'package:german_app/models/number.dart';
 import 'package:german_app/routes/app_routes.dart';
 
-class List_Item extends StatefulWidget {
-  List_Item({
+class ListItem extends StatefulWidget {
+  const ListItem({
     super.key,
     required this.number,
     this.itemType = FavoriteItemType.number,
     this.heroTagPrefix = 'list',
   });
 
-  Number number;
+  final Number number;
   final FavoriteItemType itemType;
   final String heroTagPrefix;
 
   @override
-  State<List_Item> createState() => _ListItemState();
+  State<ListItem> createState() => _ListItemState();
 }
 
-class _ListItemState extends State<List_Item> {
+class _ListItemState extends State<ListItem> {
   late final AudioPlayer _player;
 
   @override

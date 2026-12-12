@@ -6,7 +6,7 @@ import 'package:german_app/models/phrases.dart';
 class PhrasesPage extends StatelessWidget {
   PhrasesPage({super.key});
 
-  List<Phrase> phrases = [
+ final List<Phrase> phrases = [
     Phrase(
         Gm_name: 'Guten Morgen',
         En_name: 'Good Morning',

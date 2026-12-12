@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:german_app/Widget/List_Item.dart';
+import 'package:german_app/Widget/list_Item.dart';
 import 'package:german_app/Widget/Phrases_Item.dart';
 import 'package:german_app/Widget/app_theme.dart';
 import 'package:german_app/models/favorite_item.dart';
@@ -76,7 +76,7 @@ class FavoritesPage extends StatelessWidget {
                   heroTagPrefix: 'favorites',
                 );
               }
-              return List_Item(
+              return ListItem(
                 number: item.toNumber(),
                 itemType: item.type,
                 heroTagPrefix: 'favorites',
