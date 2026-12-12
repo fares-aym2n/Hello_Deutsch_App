@@ -31,12 +31,22 @@ dependencies:
   audioplayers: ^6.1.0 
   flutter:
     sdk: flutter
+   
      
 
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
+  flutter_launcher_icons: ^0.14.3
+  http: ^1.3.0
+  shared_preferences: ^2.3.2
+  connectivity_plus: ^7.3.1
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/german_app_icon.png"   
 
 dev_dependencies:
   flutter_test:
@@ -63,6 +73,7 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
+    - assets/images/german_app_icon.png
     - assets/images/numbers/
     - assets/images/colors/
     - assets/images/family_members/

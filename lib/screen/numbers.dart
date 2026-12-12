@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:german_app/Widget/List_Item.dart';
+import 'package:german_app/Widget/animated_category_list.dart';
 import 'package:german_app/models/number.dart';
 
 class NumbersPage extends StatelessWidget {
@@ -71,14 +72,16 @@ class NumbersPage extends StatelessWidget {
           ),
         ),
       ),
-      body: ListView.builder(
-          itemCount: numbers.length,
-          itemBuilder: (context, index) {
-            return Padding(
-              padding: const EdgeInsets.only(top: 20),
-              child: List_Item(number: numbers[index]),
-            );
-          }),
+      body: AnimatedCategoryList(
+        child: ListView.builder(
+            itemCount: numbers.length,
+            itemBuilder: (context, index) {
+              return Padding(
+                padding: const EdgeInsets.only(top: 20),
+                child: List_Item(number: numbers[index]),
+              );
+            }),
+      ),
     );
   }
 }

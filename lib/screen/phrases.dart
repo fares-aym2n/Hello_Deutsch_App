@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:german_app/Widget/List_Item.dart';
 import 'package:german_app/Widget/Phrases_Item.dart';
+import 'package:german_app/Widget/animated_category_list.dart';
 import 'package:german_app/models/phrases.dart';
 
 class PhrasesPage extends StatelessWidget {
@@ -74,8 +74,10 @@ class PhrasesPage extends StatelessWidget {
           ),
         ),
       ),
-      body: ListView(
-        children: getPhraseList(phrases),
+      body: AnimatedCategoryList(
+        child: ListView(
+          children: getPhraseList(phrases),
+        ),
       ),
     );
   }
