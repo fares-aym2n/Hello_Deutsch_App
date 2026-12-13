@@ -33,7 +33,6 @@ class HomePage extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            tooltip: 'Sign Out',
             onPressed: () => _signOut(context),
             icon: const Icon(Icons.logout, color: Colors.white),
           ),

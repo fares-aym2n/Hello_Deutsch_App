@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:german_app/repositories/auth_repository.dart';
 import 'package:german_app/repositories/favorites_repository.dart';
-import 'package:german_app/repositories/quote_repository.dart';
 import 'package:german_app/routes/app_routes.dart';
 import 'package:german_app/services/auth_service.dart';
 import 'package:german_app/services/local_storage_service.dart';
-import 'package:german_app/services/quote_api_service.dart';
 import 'package:german_app/state/app_scope.dart';
 import 'package:german_app/state/auth_controller.dart';
 import 'package:german_app/state/favorites_controller.dart';
 import 'package:german_app/state/quote_controller.dart';
 
 void main() {
-  WidgetsFlutterBinding.ensureInitialized();
   runApp(const GermanLearn());
 }
 
@@ -46,6 +43,7 @@ class _GermanLearnState extends State<GermanLearn> {
   @override
   void initState() {
     super.initState();
+
     final storage = LocalStorageService();
 
     _ownsAuth = widget.authController == null;
@@ -57,8 +55,7 @@ class _GermanLearnState extends State<GermanLearn> {
         FavoritesController(FavoritesRepository(storage));
 
     _ownsQuote = widget.quoteController == null;
-    _quoteController = widget.quoteController ??
-        QuoteController(QuoteRepository(QuoteApiService()));
+    _quoteController = widget.quoteController ?? QuoteController();
   }
 
   @override
@@ -66,6 +63,7 @@ class _GermanLearnState extends State<GermanLearn> {
     if (_ownsAuth) _authController.dispose();
     if (_ownsFavorites) _favoritesController.dispose();
     if (_ownsQuote) _quoteController.dispose();
+
     super.dispose();
   }
 
